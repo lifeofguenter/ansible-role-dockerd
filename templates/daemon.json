@@ -32,6 +32,9 @@
 {% if dockerd_default_runtime is defined %}
   "default-runtime": "{{ dockerd_default_runtime }}",
 {% endif %}
+{% if dockerd_registry_mirrors is defined %}
+  "registry-mirrors": {{ dockerd_registry_mirrors | to_json }},
+{% endif %}
   "log-driver": "json-file",
   "log-opts": {
     "max-size": "20m",
